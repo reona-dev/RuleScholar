@@ -34,10 +34,6 @@ RuleScholarの動作には以下の環境およびツールが必要です。
 
 ## アーキテクチャ解説
 
-![](Screenshot.png)
-
-## アーキテクチャ解説
-
 ![RuleScholarの画面](Screenshot.png)
 
 RuleScholarは、Apacheから配信される静的なWeb UI、FastAPIで構築されたバックエンド、校則データを検索するローカル検索処理、OpenAI APIによる回答生成で構成されています。
