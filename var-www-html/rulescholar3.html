@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="rulescholar-api-origin" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" charset="UTF-8">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="shortcut icon" href="/favicon.ico">
@@ -365,7 +366,7 @@
 </head>
 <body>
   <div class="banner">
-    <a href="http://172.16.9.200/rulescholar3.html">
+    <a href="./rulescholar3.html">
       <img src="RuleScholar標準アイコン＆ロゴ（透過）.png" alt="Icon" ondragstart="return false;">
     </a>
   </div>
@@ -445,6 +446,8 @@
 </div>
 
 <script>
+  const apiOrigin = document.querySelector('meta[name="rulescholar-api-origin"]').content.trim().replace(/\/+$/, '');
+
   // // 時間制限コマンド
   // window.onload = function() {
   // var hour = new Date().getHours();
@@ -664,7 +667,7 @@
   // FastAPIサーバーにログイン情報を送信
   function sendRequestToFastAPI(enteredEmail, password) {
     // FastAPIエンドポイント
-    const url = "http://172.16.9.200:8000/api/validateAndRecordEmail";
+    const url = `${apiOrigin}/api/validateAndRecordEmail`;
 
     // リクエストのボディデータ
     const data = {
@@ -837,7 +840,7 @@
 
   async function chatGPTbackground(loggedInEmail, message) {
     // FastAPIエンドポイント
-    const url = "http://172.16.9.200:8000/api/chatGPTbackend";
+    const url = `${apiOrigin}/api/chatGPTbackend`;
 
     try {
       const response = await fetch(url, {

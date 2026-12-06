@@ -47,11 +47,11 @@ webhook_url2 = 'https://discord.com/api/webhooks/example2'
 
 app = FastAPI()
 
-# CORSを許可するオリジンのリスト
+# 別オリジンのフロントエンドを許可する場合は、カンマ区切りで指定する。
 origins = [
-    "http://172.16.9.200", # フロントエンドのIPアドレス（8000ポート開放忘れずに）
-    "http://localhost:3000",  # Reactアプリなどのフロントエンドのオリジン
-    "http://localhost:8000",  # 自身のオリジンも追加できます
+    origin.strip().rstrip("/")
+    for origin in os.getenv("RULESCHOLAR_CORS_ORIGINS", "").split(",")
+    if origin.strip()
 ]
 
 app.add_middleware(
